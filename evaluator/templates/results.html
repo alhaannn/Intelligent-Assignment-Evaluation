@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Results - AI Assignment Evaluator{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Grading Results</h1>
+        <a href="/" class="btn btn-secondary">← Back to Home</a>
+    </div>
+
+    <div class="results-container">
+        <!-- Score Card -->
+        <div class="card score-card {% if submission.total_score >= 80 %}score-excellent{% elif submission.total_score >= 60 %}score-good{% else %}score-needs-improvement{% endif %}">
+            <div class="score-header">
+                <h2>{{ submission.assignment.title }}</h2>
+                <div class="score-display">
+                    <span class="score-value">{{ submission.total_score|floatformat:1 }}</span>
+                    <span class="score-max">/ {{ submission.max_score }}</span>
+                </div>
+            </div>
+            <p class="student-name">Student: {{ submission.student_name }}</p>
+            <p class="submit-date">Submitted: {{ submission.submitted_at|date:"F j, Y, g:i a" }}</p>
+        </div>
+
+        <!-- Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h4>Content Relevance</h4>
+                <div class="metric-value">{{ submission.relevance_score|floatformat:1 }}%</div>
+                <div class="metric-bar">
+                    <div class="metric-fill" style="width: {{ submission.relevance_score }}%"></div>
+                </div>
+            </div>
+
+            <div class="metric-card {% if submission.is_flagged %}metric-warning{% endif %}">
+                <h4>Originality Score</h4>
+                <div class="metric-value">{{ submission.plagiarism_similarity|floatformat:2 }}</div>
+                <p class="metric-label">
+                    {% if submission.is_flagged %}
+                        ⚠️ Flagged for review
+                    {% else %}
+                        ✓ No issues detected
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <!-- Feedback -->
+        <div class="card feedback-card">
+            <h3>Feedback</h3>
+            <div class="feedback-content">
+                {% if submission.feedback %}
+                    <p>{{ submission.feedback|linebreaks }}</p>
+                {% else %}
+                    <p class="text-muted">No detailed feedback available.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Justification -->
+        <div class="card justification-card">
+            <h3>Grade Justification</h3>
+            <p>{{ submission.justification|default:"Grading based on automated analysis of content quality, relevance, and rubric criteria." }}</p>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions-card">
+            <a href="/dashboard" class="btn btn-primary">View Dashboard</a>
+            <a href="/submit/{{ submission.assignment.id }}/" class="btn btn-secondary">Submit Another</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

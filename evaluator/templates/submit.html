@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Submit {{ assignment.title }} - AI Assignment Evaluator{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Submit Assignment</h1>
+        <a href="/" class="btn btn-secondary">← Back to Home</a>
+    </div>
+
+    <div class="card assignment-details">
+        <h2>{{ assignment.title }}</h2>
+        <p class="description">{{ assignment.description }}</p>
+        <div class="rubric-info">
+            <strong>Grading Rubric:</strong>
+            <ul>
+                {% for criteria, points in assignment.rubric.criteria.items %}
+                <li>{{ criteria }}: {{ points }} points</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Your Submission</h3>
+        <form method="post" class="form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label class="form-label">Student Name</label>
+                {{ form.student_name.errors }}
+                {{ form.student_name }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Assignment Content</label>
+                {{ form.content.errors }}
+                {{ form.content }}
+                <small class="form-help">Paste your complete assignment here. Minimum 50 words recommended for better grading.</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Submit for Grading</button>
+                <button type="button" onclick="history.back()" class="btn btn-secondary">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - AI Assignment Evaluator{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero">
+        <h1>🎓 AI-Based Assignment Evaluation System</h1>
+        <p>Automated grading with intelligent feedback and plagiarism detection</p>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <h2>Available Assignments</h2>
+            {% if user.is_staff %}
+            <a href="/create" class="btn btn-primary">+ Create Assignment</a>
+            {% endif %}
+        </div>
+
+        {% if assignments %}
+            <div class="assignments-grid">
+                {% for assignment in assignments %}
+                <div class="card assignment-card">
+                    <h3>{{ assignment.title }}</h3>
+                    <p class="card-description">{{ assignment.description|truncatewords:30 }}</p>
+                    <div class="card-meta">
+                        <span>Rubric: {{ assignment.rubric.name }}</span>
+                        <span>{{ assignment.submissions.count }} submissions</span>
+                    </div>
+                    <a href="/submit/{{ assignment.id }}/" class="btn btn-secondary">Submit Assignment</a>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>No assignments available yet.</p>
+                <a href="/create" class="btn btn-primary">Create First Assignment</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
